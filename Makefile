@@ -18,6 +18,8 @@ MONO_FONT ?= JetBrains Mono
 MAIN_OPTS ?= Path=/Users/ethan/Library/Fonts/,UprightFont=AnthropicSerif-Display-Light-Static.otf,BoldFont=AnthropicSerif-Display-Light-Static.otf,BoldFeatures={FakeBold=3}
 MARGIN    ?= 2.2cm
 FONTSIZE  ?= 10pt
+# 行距倍数。中文正文一般比英文需要更松一点，1.25 接近 Word 的"1.3 倍行距"
+LINESTRETCH ?= 1.25
 
 PANDOC_FLAGS = \
 	--pdf-engine=xelatex \
@@ -26,7 +28,8 @@ PANDOC_FLAGS = \
 	$(if $(MAIN_OPTS),-V "mainfontoptions=$(MAIN_OPTS)") \
 	-V monofont="$(MONO_FONT)" \
 	-V geometry:margin=$(MARGIN) \
-	-V fontsize=$(FONTSIZE)
+	-V fontsize=$(FONTSIZE) \
+	-V linestretch=$(LINESTRETCH)
 
 .PHONY: all pdf clean check
 
