@@ -9,9 +9,13 @@
 PANDOC    ?= pandoc
 SRC       ?= report.md
 PDF       ?= report.pdf
-CJK_FONT  ?= PingFang SC
-MAIN_FONT ?= Helvetica
-MONO_FONT ?= Menlo
+CJK_FONT  ?= Songti SC
+MAIN_FONT ?= Anthropic Serif Display
+MONO_FONT ?= JetBrains Mono
+# Anthropic Serif 本机只装了 Light 一个字重（没有粗体），所以把同一个文件同时
+# 指给 UprightFont 和 BoldFont，再用 fontspec 的伪粗体把标题和加粗文字描粗。
+# 路径写死为本机字体目录，换机器时可用 make pdf MAIN_OPTS= 关掉。
+MAIN_OPTS ?= Path=/Users/ethan/Library/Fonts/,UprightFont=AnthropicSerif-Display-Light-Static.otf,BoldFont=AnthropicSerif-Display-Light-Static.otf,BoldFeatures={FakeBold=3}
 MARGIN    ?= 2.2cm
 FONTSIZE  ?= 10pt
 
@@ -19,6 +23,7 @@ PANDOC_FLAGS = \
 	--pdf-engine=xelatex \
 	-V CJKmainfont="$(CJK_FONT)" \
 	-V mainfont="$(MAIN_FONT)" \
+	$(if $(MAIN_OPTS),-V "mainfontoptions=$(MAIN_OPTS)") \
 	-V monofont="$(MONO_FONT)" \
 	-V geometry:margin=$(MARGIN) \
 	-V fontsize=$(FONTSIZE)
